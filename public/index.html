@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sparkle Auto Spa | Premium Car Wash – Ruaka, Nairobi</title>
+    <meta name="description" content="Sparkle Auto Spa in Ruaka, Nairobi offers premium car wash services: basic wash KSh 400, full wash + vacuum KSh 800, engine wash KSh 600, interior detailing KSh 2,500, ceramic wax KSh 3,500. Book online!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f2f7f2;
+            color: #1e2b1e;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+        /* Sticky header */
+        .header {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(0,40,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.9rem 0;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #1b5e20;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+        .logo span { color: #69c779; }
+        .nav { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+        .nav a {
+            text-decoration: none;
+            color: #1e3a1e;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            padding: 0.4rem 0;
+        }
+        .nav a:hover, .nav a:focus { color: #2e7d32; }
+        .nav .btn-link {
+            background: #1b5e20;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .nav .btn-link:hover { background: #2e7d32; transform: scale(1.03); }
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1b5e20 0%, #388e3c 40%, #69c779 100%);
+            color: white;
+            padding: 5rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70') center center / cover no-repeat;
+            opacity: 0.25;
+            mix-blend-mode: overlay;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.2rem);
+            color: white;
+            text-shadow: 0 4px 20px rgba(0,30,0,0.5);
+            margin-bottom: 0.5rem;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            max-width: 550px;
+        }
+        .hero .btn-group { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            background: white;
+            color: #1b5e20;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            background: #1b5e20;
+            color: white;
+            box-shadow: 0 6px 20px rgba(27,94,32,0.35);
+        }
+        .btn-primary:hover { background: #2e7d32; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(27,94,32,0.4); }
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+        .btn-outline:hover { background: white; color: #1b5e20; }
+        /* Sections */
+        section { padding: 4.5rem 0; }
+        .section-title {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            color: #1b5e20;
+            margin-bottom: 0.5rem;
+        }
+        .section-sub {
+            color: #3a5a3a;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+        /* Services grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.8rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 1.5rem 1.8rem;
+            box-shadow: 0 12px 30px rgba(0,30,0,0.06);
+            transition: transform 0.35s, box-shadow 0.35s;
+            border: 1px solid rgba(105,199,121,0.15);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,50,0,0.1);
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            color: #1b5e20;
+            margin-bottom: 0.3rem;
+        }
+        .service-card .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2e7d32;
+            margin: 0.6rem 0 0.3rem;
+        }
+        .service-card .price small { font-size: 1rem; font-weight: 400; color: #3a6b3a; }
+        .service-card p { color: #3a5a3a; font-size: 0.95rem; }
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        /* Hours */
+        .hours-box {
+            background: #e9f3e9;
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            display: inline-block;
+            font-weight: 500;
+            color: #1b5e20;
+            margin: 0.5rem 0 1.5rem;
+            border: 1px solid #69c779;
+        }
+        /* Booking form */
+        .form-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 50px rgba(0,30,0,0.06);
+            max-width: 720px;
+            margin: 0 auto;
+            border: 1px solid rgba(105,199,121,0.2);
+        }
+        .form-row { margin-bottom: 1.5rem; }
+        .form-row label {
+            display: block;
+            font-weight: 600;
+            color: #1e3a2f;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+        .form-row input, .form-row select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid #d4e8d9;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #fafffb;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+        .form-row input:focus, .form-row select:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27,94,32,0.3);
+        }
+        #form-message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-weight: 500;
+            display: none;
+        }
+        #form-message.success {
+            background: #e8f5e9;
+            color: #1b5e20;
+            display: block;
+        }
+        #form-message.error {
+            background: #fce4ec;
+            color: #b71c1c;
+            display: block;
+        }
+        /* Footer */
+        footer {
+            background: #1a3a2c;
+            color: #e0f2e1;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            margin-top: 3rem;
+        }
+        footer p { margin: 0.3rem 0; }
+        footer .social a {
+            color: #81c784;
+            margin: 0 0.8rem;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+        footer .social a:hover { color: white; }
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero { padding: 3rem 1rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .form-card { padding: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">Sparkle Auto Spa</div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#booking">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Car Wash in Ruaka</h1>
+            <p>Sparkle Auto Spa — where your car shines like new. Open daily 7am–8pm.</p>
+            <p class="hero-cta">📞 Call or book online below</p>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+        <h2 class="section-title">Our Services &amp; Prices</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🚿</div>
+                <h3>Basic Wash</h3>
+                <p>Exterior hand wash &amp; dry</p>
+                <div class="price-tag">KSh 400</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧹</div>
+                <h3>Full Wash + Vacuum</h3>
+                <p>Exterior wash + interior vacuum</p>
+                <div class="price-tag">KSh 800</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>Engine Wash</h3>
+                <p>Degrease &amp; pressure clean engine bay</p>
+                <div class="price-tag">KSh 600</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Interior Detailing</h3>
+                <p>Deep clean seats, carpets, dashboard</p>
+                <div class="price-tag">KSh 2,500</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔮</div>
+                <h3>Ceramic Wax</h3>
+                <p>Ceramic coating protection, deep gloss</p>
+                <div class="price-tag">KSh 3,500</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section id="booking" class="section">
+        <h2 class="section-title">Book Your Appointment</h2>
+        <div class="form-card">
+            <form id="booking-form">
+                <div class="form-row">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="e.g. Jane Mwangi">
+                </div>
+                <div class="form-row">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="e.g. 0712345678">
+                </div>
+                <div class="form-row">
+                    <label for="plate">Car Plate Number</label>
+                    <input type="text" id="plate" required placeholder="e.g. KCA 123T">
+                </div>
+                <div class="form-row">
+                    <label for="service">Service</label>
+                    <select id="service" required>
+                        <option value="">— Select service —</option>
+                        <option value="Basic Wash">Basic Wash – KSh 400</option>
+                        <option value="Full Wash + Vacuum">Full Wash + Vacuum – KSh 800</option>
+                        <option value="Engine Wash">Engine Wash – KSh 600</option>
+                        <option value="Interior Detailing">Interior Detailing – KSh 2,500</option>
+                        <option value="Ceramic Wax">Ceramic Wax – KSh 3,500</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-row">
+                    <label for="time">Time</label>
+                    <input type="time" id="time" required>
+                </div>
+                <button type="submit" class="btn-submit">✅ Book Now</button>
+                <div id="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Sparkle Auto Spa</strong> — Ruaka, Nairobi</p>
+        <p>📍 Opposite QuickMart, Ruaka Road</p>
+        <p>🕐 Mon–Sun: 7am – 8pm</p>
+        <p>📞 0712 345 678</p>
+        <div class="social">
+            <a href="#" aria-label="Facebook">🌐</a>
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="WhatsApp">💬</a>
+        </div>
+        <p style="margin-top:1rem;font-size:0.85rem;">&copy; 2025 Sparkle Auto Spa. All rights reserved.</p>
+    </footer>
+
+    <script>
+        (function() {
+            const form = document.getElementById('booking-form');
+            const msgDiv = document.getElementById('form-message');
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                msgDiv.className = '';
+                msgDiv.style.display = 'none';
+
+                const data = {
+                    name: document.getElementById('name').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    plate: document.getElementById('plate').value.trim(),
+                    service: document.getElementById('service').value,
+                    date: document.getElementById('date').value,
+                    time: document.getElementById('time').value
+                };
+
+                if (!data.name || !data.phone || !data.plate || !data.service || !data.date || !data.time) {const confirmButton = document.getElementById('confirm-btn');
+
+confirmButton.addEventListener('click', async () => {
+    const formData = new FormData(targetForm);
+
+    // Validate form data before sending
+    if (
+        !data.name ||
+        !data.phone ||
+        !data.plate ||
+        !data.service ||
+        !data.date ||
+        !data.time
+    ) {
+        alert('Please fill in all the required fields!');
+        return;
+    }
+
+    // If all OK, send the booking data to backend
+    const response = await fetch('/bookings/', {
+        method: 'POST',
+        body: await buildRequestBody(data, formData)
+    });
+
+    // Handle server response
+    if (response.ok) {
+        // If successful, show a confirmation message
+        alert('Your booking has been successfully saved. We will contact you to finalize the details.');
+    } else {
+        // Show an error message if something went wrong
+        alert('An error occurred while saving your booking. Please try again later.');
+    }
+});
+
+function buildRequestBody(data, formData) {
+    // Construct a form data object with all fields
+    const requestBody = {
+        name: data.name,
+        phone: data.phone,
+        plate: data.plate,
+        service: data.service,
+        date: data.date,
+        time: data.time
+    };
+
+    // Optionally, include any multi-file fields in the request
+    const fileInput = document.getElementById('file-input');
+    if (fileInput && fileInput.files.length > 0) {
+        requestBody['file'] = fileInput.files[0]; // Assume one and only one valid file
+    }
+
+    // Convert form data fields to a JSON object
+    return new URLSearchParams(
+        Object.entries(requestBody).map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+    ).toString();
+}
+
+</html>
